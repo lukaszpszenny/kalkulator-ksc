@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lukaszpszenny.github.io/kalkulator-ksc/sitemap.xml

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator statusu KSC — gmina, GOPS, szkoła, termin SZBI</title>
+  <meta name="description" content="Sprawdź bezpłatnie, czy urząd gminy, starostwo, GOPS, szkoła lub biblioteka jest podmiotem kluczowym albo ważnym. Termin SZBI: 3 kwietnia 2027. Bez zapisu odpowiedzi.">
+  <link rel="canonical" href="https://lukaszpszenny.github.io/kalkulator-ksc/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0e4a43">
+  <meta property="og:title" content="Kalkulator statusu KSC">
+  <meta property="og:description" content="Status kluczowy, ważny albo poza zakresem dla małych jednostek samorządowych. Termin SZBI: 3 kwietnia 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:url" content="https://lukaszpszenny.github.io/kalkulator-ksc/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Kalkulator statusu KSC",
+        "applicationCategory": "GovernmentApplication",
+        "operatingSystem": "Przeglądarka internetowa",
+        "inLanguage": "pl",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+        "description": "Bezpłatny kalkulator statusu w krajowym systemie cyberbezpieczeństwa dla urzędu gminy, starostwa, GOPS, szkoły i instytucji kultury.",
+        "provider": { "@type": "Organization", "name": "Łukasz Pszenny Usługi programistyczne" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Czy GOPS podlega KSC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GOPS i OPS są co do zasady podmiotem ważnym publicznym, jeżeli realizują zadanie publiczne w systemach informacyjnych. Próg 50 etatów dotyczy urzędu gminy, nie ośrodka pomocy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Czy szkoła musi mieć SZBI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Publiczna szkoła, przedszkole i zespół szkół są co do zasady podmiotem ważnym i wdrażają SZBI według załącznika nr 4 do 3 kwietnia 2027 r. Szkoła niepubliczna wymaga osobnej oceny."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kluczowy czy ważny — co zmienia status?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Podmiot kluczowy wdraża pełny SZBI z art. 8 ust. 1, wyznacza co najmniej dwie osoby do kontaktu, zgłasza incydent w schemacie 24 godziny, 72 godziny i sprawozdanie oraz robi audyt. Podmiot ważny publiczny stosuje załącznik nr 4, jedną osobę do kontaktu i zgłoszenie w 72 godziny, bez obowiązkowego audytu co 3 lata."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Od czego zacząć wdrażanie KSC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Od statusu, wskazania odpowiedzialnych i inwentaryzacji systemów. Te trzy kroki nie wymagają zakupu oprogramowania. Wdrożenie SZBI dla podmiotu objętego 3 kwietnia 2026 r. kończy się 3 kwietnia 2027 r."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Czy pracownicy muszą przejść szkolenie z cyberbezpieczeństwa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Kierownik i osoba, której powierzono jego obowiązki, szkolą się raz w roku kalendarzowym, a udział trzeba udokumentować (art. 8e). Osoby przetwarzające informacje szkoli się według załącznika nr 4 część I punkt 17."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do kiedy trzeba wdrożyć SZBI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Podmiot objęty ustawą od 3 kwietnia 2026 r. wdraża SZBI do 3 kwietnia 2027 r. Kary z art. 73 ust. 1–4 oraz z art. 73a–73c można nakładać od 3 kwietnia 2028 r."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="pomin" href="#kalkulator">Przejdź do kalkulatora</a>
+  <header class="pasek schowaj-przy-wyniku">
+    <a class="znak" href="./"><span class="pieczec" aria-hidden="true">KSC</span> Kalkulator statusu</a>
+    <nav aria-label="Strony">
+      <ul>
+        <li><a href="#kalkulator">Kalkulator</a></li>
+        <li><a href="#wiele">Gmina</a></li>
+        <li><a href="#od-czego-zaczac">Od czego zacząć</a></li>
+        <li><a href="#ceny">Ceny</a></li>
+        <li><a href="czy-gops-podlega-ksc/">GOPS</a></li>
+        <li><a href="czy-szkola-jest-podmiotem-waznym/">Szkoła</a></li>
+        <li><a href="czy-urzad-gminy-podlega-ksc/">Urząd gminy</a></li>
+        <li><a href="termin-szbi-3-kwietnia-2027/">Termin SZBI</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="hero schowaj-przy-wyniku">
+      <p class="nadtytul">Ustawa o krajowym systemie cyberbezpieczeństwa po NIS2</p>
+      <h1>Kalkulator statusu KSC dla małych jednostek samorządowych</h1>
+      <p class="lead">Sprawdź, czy urząd gminy, starostwo, szkoła, GOPS, biblioteka albo inna mała jednostka jest podmiotem kluczowym, podmiotem ważnym, czy wypada poza zakres tego kalkulatora. Wynik podaje podstawę prawną, obowiązki i terminy, w tym wdrożenie SZBI do 3 kwietnia 2027 r.</p>
+      <p class="licznik" id="odliczanie">Termin wdrożenia SZBI: 3 kwietnia 2027 r.</p>
+      <ul class="fakty">
+        <li><strong>3 kwietnia 2026</strong><span>wejście w życie nowelizacji, Dz.U. 2026 poz. 252</span></li>
+        <li><strong>3 kwietnia 2027</strong><span>koniec terminu na wdrożenie SZBI</span></li>
+        <li><strong>3 kwietnia 2028</strong><span>pierwszy audyt kluczowych i początek kar z art. 73 ust. 1–4</span></li>
+      </ul>
+      <p>Odpowiedzi zostają w tej przeglądarce. Nic nie jest zapisywane ani wysyłane. Bez paniki, ale zacznij teraz: kary z art. 73 ust. 1–4 oraz z art. 73a–73c wchodzą od 3 kwietnia 2028 r. Art. 35 nie wymienia kary do 100 mln zł z art. 73 ust. 5.</p>
+    </section>
+
+    <section id="kalkulator" aria-labelledby="kalkulator-naglowek">
+      <span id="wiele"></span>
+      <h2 id="kalkulator-naglowek" class="schowaj-przy-wyniku">Sprawdź status jednostki</h2>
+      <p class="proza schowaj-przy-wyniku">Jedna jednostka albo cała gmina. W trybie gminy dodajesz urząd, OPS, szkoły, przedszkole, bibliotekę i spółkę. Każda jest osobnym podmiotem i dostaje własne zawiadomienie o wpisie z urzędu.</p>
+      <div id="kalkulator-app"></div>
+      <noscript>
+        <p class="uwaga">Kalkulator liczy wynik w przeglądarce i potrzebuje JavaScriptu. Nic nie jest wysyłane na serwer. Poniżej są terminy, oś czasu i odpowiedzi na częste pytania, które działają bez skryptu.</p>
+      </noscript>
+    </section>
+
+    <section class="sekcja schowaj-przy-wyniku" id="od-czego-zaczac">
+      <h2>Od czego zacząć</h2>
+      <div class="proza">
+        <p>NASK wskazuje, że wdrożenie SZBI nie musi oznaczać zakupu specjalistycznego oprogramowania i nie jest wyłącznie dokumentacją. Trzy pierwsze kroki nie wymagają budżetu, tylko czasu i decyzji kierownika.</p>
+        <ol>
+          <li><strong>Ustal status.</strong> Kalkulator albo zawiadomienie z Wykazu. Bez statusu nie wiadomo, czy obowiązuje art. 8 ust. 1, czy załącznik nr 4.</li>
+          <li><strong>Wskaż odpowiedzialnych.</strong> Kierownik zostaje odpowiedzialny także wtedy, gdy powierzy obowiązki innej osobie (art. 8c). Osobę do kontaktu wskazuje art. 9.</li>
+          <li><strong>Zrób inwentaryzację.</strong> Spisz komputery, programy z wersjami i usługi, z których jednostka naprawdę korzysta.</li>
+        </ol>
+      </div>
+      <h3>Oś czasu do 3 kwietnia 2027 r.</h3>
+      <ol class="os">
+        <li><span class="kiedy">Grudzień 2026</span><div><h4>Status i odpowiedzialni</h4><p>Ustal, kto jest podmiotem i kto odpowiada. To decyzja kierownika, nie zakup systemu.</p></div></li>
+        <li><span class="kiedy">Styczeń–luty 2027</span><div><h4>Inwentaryzacja i analiza ryzyka</h4><p>Lista sprzętu, programów i usług jest podstawą ryzyk.</p></div></li>
+        <li><span class="kiedy">Luty–marzec 2027</span><div><h4>Polityki i procedury</h4><p>Podmiot ważny publiczny spisuje SZBI z załącznika nr 4. Podmiot kluczowy wdraża pełny art. 8 ust. 1. Załącznik nr 4 go nie zastępuje.</p></div></li>
+        <li><span class="kiedy">Każdy rok kalendarzowy</span><div><h4>Szkolenie kierownika</h4><p>Art. 8e: kierownik i osoba, której powierzono jego obowiązki, raz w roku. Udział trzeba udokumentować.</p></div></li>
+        <li><span class="kiedy">Przed 3 kwietnia 2027</span><div><h4>Osoby kontaktowe i test zgłoszenia</h4><p>Dwie osoby przy podmiocie kluczowym, jedna przy ważnym publicznym. Kluczowy sprawdza ścieżkę 24 godziny, 72 godziny i sprawozdanie. Ważny publiczny sprawdza samo zgłoszenie w 72 godziny (art. 12c).</p></div></li>
+        <li><span class="kiedy">3 kwietnia 2027</span><div><h4>Wdrożenie i przegląd</h4><p>Koniec terminu na obowiązki rozdziału 3, jeżeli przesłanki były spełnione 3 kwietnia 2026 r. Przy załączniku nr 4 przegląd SZBI jest co najmniej raz w roku.</p></div></li>
+        <li><span class="kiedy">3 kwietnia 2028</span><div><h4>Audyt tylko przy podmiocie kluczowym</h4><p>Pierwszy audyt podmiotu kluczowego. Podmiot ważny publiczny nie ma audytu co 3 lata. Kary z art. 73 ust. 1–4 oraz z art. 73a–73c można nałożyć od tego dnia. Art. 35 nie wymienia art. 73 ust. 5.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="sekcja schowaj-przy-wyniku" id="obsluga">
+      <h2>Wspólna obsługa albo każda jednostka osobno</h2>
+      <div class="proza">
+        <p>Gmina może zapewnić wspólną obsługę obowiązków albo powierzyć je porozumieniem (art. 16e ust. 5 i 6, art. 16f). Porozumienie administracyjne obowiązujące 3 kwietnia 2026 r. działa najdłużej do 3 kwietnia 2028 r. (art. 43 ustawy nowelizującej). Odpowiedzialność kierownika zostaje przy kierowniku jednostki (art. 8c).</p>
+      </div>
+      <div id="obsluga-app"></div>
+      <noscript>
+        <p>Bez JavaScriptu zostaje reguła: albo każda jednostka prowadzi obowiązki sama, albo wyznaczacie jednostkę obsługującą, albo zawieracie porozumienie z inną jednostką samorządu. Kierownik i tak odpowiada.</p>
+      </noscript>
+    </section>
+
+    <section class="sekcja schowaj-przy-wyniku" id="ceny">
+      <h2>Ile to kosztuje: usługa zewnętrzna i planowana licencja</h2>
+      <div class="proza">
+        <p>Poniżej są publiczne wartości zamówień na dokumentację SZBI, często razem z audytem i szkoleniami. Zakresy nie są jednakowe, więc to nie jest porównanie ofert jeden do jednego. Zestawienie z 15 grudnia 2026 r.</p>
+      </div>
+      <div class="tabela-ramka">
+        <table>
+          <thead>
+            <tr><th>Zamawiający</th><th>Co obejmowała wartość</th><th>Kwota</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mirzec</td><td>10 ofert na dokumentację SZBI, audyt i szkolenia. Wybrana oferta: 21 156 zł brutto.</td><td>21 156–57 810 zł brutto</td></tr>
+            <tr><td>Mrągowo</td><td>Wartość zamówienia: SZBI, audyty i szkolenia.</td><td>17 800 zł</td></tr>
+            <tr><td>Żelechów</td><td>Część 4: dokumentacja i wdrożenie SZBI.</td><td>30 430,20 zł</td></tr>
+            <tr><td>Koźmin, spółka</td><td>Zamówienie publiczne. Zakres bywa szerszy niż same dokumenty.</td><td>108 240 zł</td></tr>
+            <tr><td>ZWiK Tczew</td><td>Zamówienie publiczne, kwota netto.</td><td>72 500 zł netto</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Planowana cena licencji jednorazowej</h3>
+      <ul class="cennik">
+        <li><strong>1 490–1 990 zł netto</strong><span>Jedna jednostka, na przykład szkoła, przedszkole, biblioteka albo GOPS</span></li>
+        <li><strong>3 900–5 900 zł netto</strong><span>Gmina do 5 jednostek</span></li>
+        <li><strong>7 900–9 900 zł netto</strong><span>Starostwo do 15 jednostek</span></li>
+      </ul>
+      <p class="proza">To cena dokumentów, planu i ewidencji szkolenia, nie usługi z audytem. Generator nie zastępuje audytu podmiotu kluczowego: audyt z art. 15 wykonuje niezależny audytor. To nie jest certyfikat ISO 27001. Widełki są planowane i nie stanowią oferty w rozumieniu Kodeksu cywilnego.</p>
+    </section>
+
+    <section class="sekcja schowaj-przy-wyniku" id="jak-czytac">
+      <h2>Jak czytać status</h2>
+      <div class="proza">
+        <p>Podmiot kluczowy w samorządzie to starostwo powiatowe, urząd marszałkowski oraz urząd gminy, który 1 stycznia zatrudniał co najmniej 50 osób na umowę o pracę w przeliczeniu na pełny wymiar. Taki urząd wdraża pełny SZBI z art. 8 ust. 1, wyznacza co najmniej dwie osoby do kontaktu, zgłasza incydent w schemacie 24 godziny / 72 godziny / sprawozdanie i robi pierwszy audyt do 3 kwietnia 2028 r.</p>
+        <p>Podmiot ważny publiczny to urząd gminy poniżej tego progu, a także GOPS, OPS, centrum usług wspólnych, publiczna szkoła, przedszkole, zespół szkół, biblioteka, dom kultury i inna samorządowa jednostka budżetowa — jeżeli realizuje zadanie publiczne w systemach informacyjnych. Stosuje uproszczony SZBI z załącznika nr 4 (18 wymogów), wyznacza co najmniej jedną osobę do kontaktu i zgłasza incydent poważny w 72 godziny, bez wczesnego ostrzeżenia. Nie ma obowiązku audytu co 3 lata.</p>
+        <p>Kluczowy czy ważny widać też po liczbie osób do kontaktu i po zgłoszeniu incydentu. Próg 50 etatów dotyczy urzędu gminy, nie szkoły i nie GOPS.</p>
+      </div>
+      <h3>Strony dla jednostek</h3>
+      <ul class="lista-jednostek">
+        <li><a href="czy-urzad-gminy-podlega-ksc/">Czy urząd gminy podlega KSC</a></li>
+        <li><a href="czy-starostwo-jest-podmiotem-kluczowym/">Czy starostwo jest podmiotem kluczowym</a></li>
+        <li><a href="czy-gops-podlega-ksc/">Czy GOPS podlega KSC</a></li>
+        <li><a href="czy-szkola-jest-podmiotem-waznym/">Czy szkoła jest podmiotem ważnym i czy musi mieć SZBI</a></li>
+        <li><a href="czy-przedszkole-podlega-ksc/">Czy przedszkole podlega KSC</a></li>
+        <li><a href="czy-biblioteka-podlega-ksc/">Czy biblioteka podlega KSC</a></li>
+        <li><a href="szbi-w-instytucji-kultury/">SZBI w instytucji kultury</a></li>
+        <li><a href="czy-spolka-komunalna-podlega-ksc/">Czy spółka komunalna podlega KSC</a></li>
+        <li><a href="termin-szbi-3-kwietnia-2027/">Termin SZBI 3 kwietnia 2027</a></li>
+      </ul>
+    </section>
+
+    <section class="sekcja faq schowaj-przy-wyniku" id="pytania">
+      <h2>Pytania, które zwykle padają</h2>
+      <h3>Czy GOPS podlega KSC?</h3>
+      <p class="proza">Tak, co do zasady jako podmiot ważny publiczny. Gminny ośrodek pomocy społecznej jest samorządową jednostką budżetową. Art. 5 ust. 2 pkt 8 obejmuje taką jednostkę, gdy nie jest podmiotem kluczowym i realizuje zadanie publiczne z użyciem systemów informacyjnych. Próg 50 etatów z załącznika nr 1 dotyczy urzędu gminy, nie GOPS. To samo dotyczy OPS i centrum usług wspólnych. <a href="czy-gops-podlega-ksc/">Rozwinięcie dla GOPS</a>.</p>
+      <h3>Czy szkoła musi mieć SZBI?</h3>
+      <p class="proza">Publiczna szkoła, publiczne przedszkole i zespół szkół są co do zasady podmiotem ważnym, więc tak: SZBI według załącznika nr 4, do 3 kwietnia 2027 r., jeżeli przesłanki były spełnione 3 kwietnia 2026 r. Zespół szkół jest w Wykazie jednym podmiotem. Szkoła niepubliczna nie mieści się w tym automacie. <a href="czy-szkola-jest-podmiotem-waznym/">SZBI w szkole</a>.</p>
+      <h3>Kluczowy czy ważny — co zmienia status?</h3>
+      <p class="proza">Kluczowy wdraża art. 8 ust. 1, ma co najmniej dwie osoby do kontaktu, zgłasza incydent w 24 godziny, 72 godziny i sprawozdaniu oraz robi audyt co najmniej raz na 3 lata. Ważny publiczny stosuje art. 8 ust. 3 i załącznik nr 4, ma co najmniej jedną osobę do kontaktu i zgłasza incydent w 72 godziny, bez wczesnego ostrzeżenia. Audytu co 3 lata nie ma.</p>
+      <h3>Od czego zacząć wdrażanie KSC?</h3>
+      <p class="proza">Od statusu, osób odpowiedzialnych i inwentaryzacji. Potem polityki, szkolenie kierownika, osoby kontaktowe i próba zgłoszenia incydentu. Termin wdrożenia rozdziału 3 to 3 kwietnia 2027 r. <a href="#od-czego-zaczac">Oś czasu</a>.</p>
+      <h3>Czy jedna gmina ma jeden status?</h3>
+      <p class="proza">Nie. Urząd, OPS, szkoła, przedszkole, biblioteka i spółka są osobnymi podmiotami. Każdy dostaje własne zawiadomienie o wpisie z urzędu. Zespół szkół co do zasady jest jednym podmiotem. W kalkulatorze jest tryb wielu jednostek.</p>
+      <h3>Czy pracownicy muszą przejść szkolenie z cyberbezpieczeństwa?</h3>
+      <p class="proza">Kierownik oraz osoba, której powierzono jego obowiązki w zakresie cyberbezpieczeństwa, przechodzą szkolenie raz w roku kalendarzowym. Udział trzeba udokumentować (art. 8e). Osoby przetwarzające informacje szkoli się z rodzajów cyberzagrożeń, cyberhigieny, reakcji na incydent i skutków naruszenia (załącznik nr 4 część I punkt 17). W generatorze, który jest w przygotowaniu, będzie coroczne szkolenie pracowników w programie: krótki moduł do przeczytania, test, zaświadczenie i ewidencja przeszkolonych.</p>
+      <h3>Do kiedy trzeba wdrożyć SZBI i od kiedy są kary?</h3>
+      <p class="proza">Nowelizacja weszła w życie 3 kwietnia 2026 r. Podmiot, który już wtedy spełniał przesłanki, ma czas do 3 kwietnia 2027 r. na obowiązki z rozdziału 3, w tym SZBI i zgłaszanie incydentów. Pierwszy audyt podmiotu kluczowego przypada do 3 kwietnia 2028 r. Kary z art. 73 ust. 1–4 oraz z art. 73a–73c można nałożyć po raz pierwszy od 3 kwietnia 2028 r. Art. 35 nie obejmuje kary do 100 mln zł z art. 73 ust. 5. <a href="termin-szbi-3-kwietnia-2027/">Kalendarz terminów</a>.</p>
+      <h3>Czy starostwo jest podmiotem kluczowym?</h3>
+      <p class="proza">Tak. Starostwo powiatowe jest podmiotem kluczowym bez progu etatów: art. 5 ust. 1 pkt 4 lit. d oraz załącznik nr 1, sektor podmiotów publicznych, punkt 3. <a href="czy-starostwo-jest-podmiotem-kluczowym/">Rozwinięcie dla starostwa</a>.</p>
+      <h3>Czy odpowiedzi z kalkulatora są gdzieś wysyłane?</h3>
+      <p class="proza">Nie. Liczenie odbywa się w przeglądarce. Strona nie ma formularza zapisu na listę, nie zapisuje odpowiedzi i nie używa narzędzi analitycznych ani ciasteczek. Wiadomość o starcie generatora wysyłasz sam, pocztą.</p>
+      <h3>Czy to jest porada prawna?</h3>
+      <p class="proza">Nie. To nie jest porada prawna. Wynik jest orientacyjny i zależy od odpowiedzi. Ostateczna kwalifikacja wynika z przepisów i z zawiadomienia o wpisie do Wykazu.</p>
+    </section>
+
+    <section class="sekcja schowaj-przy-wyniku" id="zrodla">
+      <h2>Podstawa</h2>
+      <ul>
+        <li><a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000252">Ustawa z 23 stycznia 2026 r. zmieniająca ustawę o KSC, Dz.U. 2026 poz. 252 (ISAP)</a></li>
+        <li><a href="https://api.sejm.gov.pl/eli/acts/DU/2026/252/text.pdf">Tekst ustawy ogłoszony 2 marca 2026 r. (PDF)</a></li>
+        <li><a href="https://www.gov.pl/web/baza-wiedzy/nowelizacja-ustawy-o-krajowym-systemie-cyberbezpieczenstwa-ksc---obowiazki-podmiotow-kluczowych-i-waznych">Obowiązki podmiotów kluczowych i ważnych — gov.pl</a></li>
+        <li><a href="https://www.gov.pl/web/baza-wiedzy/wykaz-ksc-mniej-formalnosci-dla-gmin-i-szkol">Wykaz KSC: mniej formalności dla gmin i szkół — gov.pl, 1 grudnia 2026 r.</a></li>
+        <li><a href="https://www.cyber.gov.pl/faq">Pytania i odpowiedzi Ministerstwa Cyfryzacji (FAQ KSC)</a> — <a href="https://cyber.gov.pl/assets/pdf/faq-ksc.pdf">PDF</a>. Gov.pl odsyła do tego zestawu.</li>
+      </ul>
+      <p class="proza">Stan prawny kalkulatora: 1 grudnia 2026 r. Numery artykułów ustawy o KSC są numerami po nowelizacji. Przepisy przejściowe (art. 33, 35, 42–44) pochodzą z ustawy nowelizującej.</p>
+    </section>
+  </main>
+  <footer class="stopka">
+    <section class="wkrotce schowaj-przy-wyniku" id="generator">
+      <h2>Generator dokumentów SZBI — wkrótce</h2>
+      <p>Angela przygotowuje generator dla podmiotu ważnego publicznego (załącznik nr 4) i dla podmiotu kluczowego (art. 8 ust. 1). To dokumenty, plan i przypomnienia, nie „drogi system” i nie zastępstwo audytu. Licencja jednorazowa, bez abonamentu. Dane jednostki zostają na komputerze, bez konta w chmurze.</p>
+      <h3>Dokumenty</h3>
+      <ul>
+        <li id="dok-polityka">Polityka bezpieczeństwa informacji i zarządzenie kierownika o wdrożeniu SZBI.</li>
+        <li id="dok-role">Role i odpowiedzialności: kierownik, osoba odpowiedzialna za cyberbezpieczeństwo i osoby do kontaktu.</li>
+        <li id="dok-aktywa">Rejestr aktywów: sprzęt, oprogramowanie z wersjami, usługi w chmurze i właściciele.</li>
+        <li id="dok-ryzyko">Analiza ryzyka i rejestr ryzyk z prostą metodyką.</li>
+        <li id="dok-incydenty">Procedura obsługi incydentów, formularz zgłoszenia i rejestr incydentów.</li>
+        <li id="dok-ciaglosc">Plan ciągłości działania i odtwarzania usług.</li>
+        <li id="dok-dostep">Polityka kontroli dostępu i uprawnień, w tym cofanie uprawnień i zawieszanie po miesiącu przerwy.</li>
+        <li id="dok-kopie">Polityka kopii zapasowych oraz ochrony fizycznej i technicznej.</li>
+        <li id="dok-poczta">Polityka poczty e-mail i narzędzi AI.</li>
+        <li id="dok-dostawcy">Rejestr dostawców i klauzule bezpieczeństwa w umowach.</li>
+        <li id="dok-szkolenia">Plan szkoleń, rejestr szkoleń i lista obecności, w tym szkolenie kierownika raz w roku.</li>
+        <li id="dok-przeglad">Protokół rocznego przeglądu SZBI i rejestr dowodów działania.</li>
+        <li id="dok-warianty">Warianty dokumentów dla urzędu, OPS, szkoły, przedszkola, biblioteki i starostwa.</li>
+        <li id="dok-gmina">Zestaw dla wielu jednostek: wspólne polityki, dane każdej jednostki i tabela zgodności z 18 wymaganiami.</li>
+      </ul>
+      <h3>W programie</h3>
+      <ul>
+        <li id="dok-kreator">Kreator: pytania o jednostkę, a dokumenty wypełniają się nazwą, kierownikiem, systemami i dostawcami.</li>
+        <li id="dok-eksport">Eksport DOCX i XLSX bez konta w chmurze. Dane zostają na komputerze jednostki.</li>
+        <li id="dok-macierz">Macierz zgodności: wymóg załącznika nr 4, dokument i status.</li>
+        <li id="dok-kalendarz">Plik kalendarza z terminami szkolenia kierownika i przeglądu SZBI. Wiadomość e-mail tylko wtedy, gdy sam napiszesz.</li>
+        <li id="dok-wersje">Wersje dokumentów i historia zmian jako ślad przy kontroli.</li>
+        <li id="dok-aktualizacje">Aktualizacje po zmianach prawa przez 12 miesięcy w cenie licencji. Później jednorazowy pakiet, bez abonamentu.</li>
+        <li id="dok-szkolenie-modul">Coroczne szkolenie pracowników z cyberbezpieczeństwa w programie: krótki moduł do przeczytania, test, zaświadczenie i ewidencja przeszkolonych (dowód na kontrolę, art. 8e).</li>
+      </ul>
+      <p>Art. 8e wymaga udokumentowanego szkolenia kierownika raz w roku kalendarzowym. Szkolenie osób przetwarzających informacje jest w załączniku nr 4 część I punkt 17. Ewidencja i zaświadczenie mają być dowodem dla obu.</p>
+      <p>Planowana cena licencji jednorazowej: 1 490–1 990 zł netto za jednostkę, 3 900–5 900 zł netto za gminę do 5 jednostek, 7 900–9 900 zł netto za starostwo do 15 jednostek.</p>
+      <p>Generator nie zastępuje audytu podmiotu kluczowego i nie jest certyfikatem ISO 27001. Załącznik nr 4 nie jest pełnym ISO.</p>
+      <p><a href="mailto:lukasz.pszenny@gmail.com?subject=Start%20generatora%20dokument%C3%B3w%20SZBI">Zapisz się na wiadomość o starcie</a></p>
+      <p class="wydawca">Łukasz Pszenny Usługi programistyczne</p>
+    </section>
+    <p class="zastrzezenie-stopka schowaj-przy-wyniku">To nie jest porada prawna. Stan prawny: 1 grudnia 2026 r.</p>
+    <p class="drobiazg schowaj-przy-wyniku">Strona nie używa ciasteczek ani narzędzi analitycznych.</p>
+  </footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
