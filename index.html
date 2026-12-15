@@ -1,19 +1,27 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta name="google-site-verification" content="x0Zqj0uuTlf3xtCEkIMBBLACccF71mmdsx2q-uQc6Uo" />
   <meta charset="utf-8">
+  <meta name="google-site-verification" content="x0Zqj0uuTlf3xtCEkIMBBLACccF71mmdsx2q-uQc6Uo" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kalkulator statusu KSC — gmina, GOPS, szkoła, termin SZBI</title>
   <meta name="description" content="Sprawdź bezpłatnie, czy urząd gminy, starostwo, GOPS, szkoła lub biblioteka jest podmiotem kluczowym albo ważnym. Termin SZBI: 3 kwietnia 2027. Bez zapisu odpowiedzi.">
   <link rel="canonical" href="https://lukaszpszenny.github.io/kalkulator-ksc/">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0e4a43">
+  <meta name="theme-color" content="#0c2344">
   <meta property="og:title" content="Kalkulator statusu KSC">
   <meta property="og:description" content="Status kluczowy, ważny albo poza zakresem dla małych jednostek samorządowych. Termin SZBI: 3 kwietnia 2027.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:url" content="https://lukaszpszenny.github.io/kalkulator-ksc/">
+  <meta property="og:image" content="https://lukaszpszenny.github.io/kalkulator-ksc/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kalkulator statusu KSC dla jednostek samorządowych">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kalkulator statusu KSC">
+  <meta name="twitter:description" content="Status kluczowy, ważny albo poza zakresem dla małych jednostek samorządowych. Termin SZBI: 3 kwietnia 2027.">
+  <meta name="twitter:image" content="https://lukaszpszenny.github.io/kalkulator-ksc/og-image.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
   <script type="application/ld+json">
@@ -83,6 +91,17 @@
             }
           }
         ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Kalkulator statusu KSC",
+            "item": "https://lukaszpszenny.github.io/kalkulator-ksc/"
+          }
+        ]
       }
     ]
   }
@@ -91,12 +110,23 @@
 <body>
   <a class="pomin" href="#kalkulator">Przejdź do kalkulatora</a>
   <header class="pasek schowaj-przy-wyniku">
-    <a class="znak" href="./"><span class="pieczec" aria-hidden="true">KSC</span> Kalkulator statusu</a>
+    <a class="znak" href="./">
+      <svg class="znak-ikona" width="36" height="36" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#0c2344"/>
+        <path d="M16 6.2 25.2 9.6v6.6c0 4.9-3.6 7.7-9.2 9.6-5.6-1.9-9.2-4.7-9.2-9.6V9.6L16 6.2z" fill="#e8f1ff"/>
+        <path d="M12.6 16.1 15 18.6 19.7 13.4" fill="none" stroke="#0c2344" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="znak-tekst">Kalkulator statusu<small>Krajowy system cyberbezpieczeństwa</small></span>
+    </a>
+    <input class="menu-przelacznik" id="menu" type="checkbox">
+    <label class="menu-przycisk" for="menu">Menu</label>
+    <a class="glowny pasek-cta" href="#kalkulator">Sprawdź status</a>
     <nav aria-label="Strony">
       <ul>
         <li><a href="#kalkulator">Kalkulator</a></li>
         <li><a href="#wiele">Gmina</a></li>
-        <li><a href="#od-czego-zaczac">Od czego zacząć</a></li>
+        <li><a href="#jak-to-dziala">Jak to działa</a></li>
+        <li><a href="#dla-kogo">Dla kogo</a></li>
         <li><a href="#ceny">Ceny</a></li>
         <li><a href="czy-gops-podlega-ksc/">GOPS</a></li>
         <li><a href="czy-szkola-jest-podmiotem-waznym/">Szkoła</a></li>
@@ -107,16 +137,27 @@
   </header>
   <main>
     <section class="hero schowaj-przy-wyniku">
-      <p class="nadtytul">Ustawa o krajowym systemie cyberbezpieczeństwa po NIS2</p>
-      <h1>Kalkulator statusu KSC dla małych jednostek samorządowych</h1>
-      <p class="lead">Sprawdź, czy urząd gminy, starostwo, szkoła, GOPS, biblioteka albo inna mała jednostka jest podmiotem kluczowym, podmiotem ważnym, czy wypada poza zakres tego kalkulatora. Wynik podaje podstawę prawną, obowiązki i terminy, w tym wdrożenie SZBI do 3 kwietnia 2027 r.</p>
-      <p class="licznik" id="odliczanie">Termin wdrożenia SZBI: 3 kwietnia 2027 r.</p>
-      <ul class="fakty">
-        <li><strong>3 kwietnia 2026</strong><span>wejście w życie nowelizacji, Dz.U. 2026 poz. 252</span></li>
-        <li><strong>3 kwietnia 2027</strong><span>koniec terminu na wdrożenie SZBI</span></li>
-        <li><strong>3 kwietnia 2028</strong><span>pierwszy audyt kluczowych i początek kar z art. 73 ust. 1–4</span></li>
-      </ul>
-      <p>Odpowiedzi zostają w tej przeglądarce. Nic nie jest zapisywane ani wysyłane. Bez paniki, ale zacznij teraz: kary z art. 73 ust. 1–4 oraz z art. 73a–73c wchodzą od 3 kwietnia 2028 r. Art. 35 nie wymienia kary do 100 mln zł z art. 73 ust. 5.</p>
+      <div class="hero-siatka">
+        <div>
+          <p class="nadtytul">Ustawa o krajowym systemie cyberbezpieczeństwa po NIS2</p>
+          <h1>Kalkulator statusu KSC dla małych jednostek samorządowych</h1>
+          <p class="lead">Sprawdź, czy urząd gminy, starostwo, szkoła, GOPS, biblioteka albo inna mała jednostka jest podmiotem kluczowym, podmiotem ważnym, czy wypada poza zakres tego kalkulatora. Wynik podaje podstawę prawną, obowiązki i terminy, w tym wdrożenie SZBI do 3 kwietnia 2027 r.</p>
+          <div class="hero-akcje">
+            <a class="glowny" href="#kalkulator">Sprawdź status jednostki</a>
+            <a class="drugi" href="#ceny">Planowana cena</a>
+          </div>
+          <p class="cisza">Odpowiedzi zostają w tej przeglądarce. Nic nie jest zapisywane ani wysyłane. Bez paniki, ale zacznij teraz: kary z art. 73 ust. 1–4 oraz z art. 73a–73c wchodzą od 3 kwietnia 2028 r. Art. 35 nie wymienia kary do 100 mln zł z art. 73 ust. 5.</p>
+        </div>
+        <aside class="hero-panel" aria-label="Termin wdrożenia SZBI">
+          <p class="nadtytul">Termin 3 kwietnia 2027</p>
+          <p class="licznik" id="odliczanie">Termin wdrożenia SZBI: 3 kwietnia 2027 r.</p>
+          <ul class="fakty">
+            <li><strong>3 kwietnia 2026</strong><span>wejście w życie nowelizacji, Dz.U. 2026 poz. 252</span></li>
+            <li><strong>3 kwietnia 2027</strong><span>koniec terminu na wdrożenie SZBI</span></li>
+            <li><strong>3 kwietnia 2028</strong><span>pierwszy audyt kluczowych i początek kar z art. 73 ust. 1–4</span></li>
+          </ul>
+        </aside>
+      </div>
     </section>
 
     <section id="kalkulator" aria-labelledby="kalkulator-naglowek">
@@ -130,10 +171,12 @@
     </section>
 
     <section class="sekcja schowaj-przy-wyniku" id="od-czego-zaczac">
+      <span id="jak-to-dziala"></span>
+      <p class="nadtytul">Jak to działa</p>
       <h2>Od czego zacząć</h2>
       <div class="proza">
         <p>NASK wskazuje, że wdrożenie SZBI nie musi oznaczać zakupu specjalistycznego oprogramowania i nie jest wyłącznie dokumentacją. Trzy pierwsze kroki nie wymagają budżetu, tylko czasu i decyzji kierownika.</p>
-        <ol>
+        <ol class="kroki">
           <li><strong>Ustal status.</strong> Kalkulator albo zawiadomienie z Wykazu. Bez statusu nie wiadomo, czy obowiązuje art. 8 ust. 1, czy załącznik nr 4.</li>
           <li><strong>Wskaż odpowiedzialnych.</strong> Kierownik zostaje odpowiedzialny także wtedy, gdy powierzy obowiązki innej osobie (art. 8c). Osobę do kontaktu wskazuje art. 9.</li>
           <li><strong>Zrób inwentaryzację.</strong> Spisz komputery, programy z wersjami i usługi, z których jednostka naprawdę korzysta.</li>
@@ -197,42 +240,69 @@
         <p>Podmiot ważny publiczny to urząd gminy poniżej tego progu, a także GOPS, OPS, centrum usług wspólnych, publiczna szkoła, przedszkole, zespół szkół, biblioteka, dom kultury i inna samorządowa jednostka budżetowa — jeżeli realizuje zadanie publiczne w systemach informacyjnych. Stosuje uproszczony SZBI z załącznika nr 4 (18 wymogów), wyznacza co najmniej jedną osobę do kontaktu i zgłasza incydent poważny w 72 godziny, bez wczesnego ostrzeżenia. Nie ma obowiązku audytu co 3 lata.</p>
         <p>Kluczowy czy ważny widać też po liczbie osób do kontaktu i po zgłoszeniu incydentu. Próg 50 etatów dotyczy urzędu gminy, nie szkoły i nie GOPS.</p>
       </div>
-      <h3>Strony dla jednostek</h3>
-      <ul class="lista-jednostek">
-        <li><a href="czy-urzad-gminy-podlega-ksc/">Czy urząd gminy podlega KSC</a></li>
-        <li><a href="czy-starostwo-jest-podmiotem-kluczowym/">Czy starostwo jest podmiotem kluczowym</a></li>
-        <li><a href="czy-gops-podlega-ksc/">Czy GOPS podlega KSC</a></li>
-        <li><a href="czy-szkola-jest-podmiotem-waznym/">Czy szkoła jest podmiotem ważnym i czy musi mieć SZBI</a></li>
-        <li><a href="czy-przedszkole-podlega-ksc/">Czy przedszkole podlega KSC</a></li>
-        <li><a href="czy-biblioteka-podlega-ksc/">Czy biblioteka podlega KSC</a></li>
-        <li><a href="szbi-w-instytucji-kultury/">SZBI w instytucji kultury</a></li>
-        <li><a href="czy-spolka-komunalna-podlega-ksc/">Czy spółka komunalna podlega KSC</a></li>
-        <li><a href="termin-szbi-3-kwietnia-2027/">Termin SZBI 3 kwietnia 2027</a></li>
-      </ul>
+    </section>
+
+    <section class="sekcja schowaj-przy-wyniku" id="dla-kogo">
+      <p class="nadtytul">Jednostki</p>
+      <h2>Dla kogo</h2>
+      <p class="proza">Gmina, szkoła, GOPS, biblioteka i spółka to osobne podmioty. Wybierz jednostkę i przeczytaj, co z niej wynika, albo wróć do kalkulatora.</p>
+      <div class="kafelki-odbiorcy">
+        <a class="kafel-odbiorcy" href="czy-urzad-gminy-podlega-ksc/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#e8f0fc"/><path d="M8 20.5V11.2L14 8l6 3.2v9.3H8z" fill="none" stroke="#0c3d7a" stroke-width="1.6"/><path d="M12 20.5v-4h4v4" fill="none" stroke="#0c3d7a" stroke-width="1.6"/></svg><span><strong>Gmina</strong>Czy urząd gminy podlega KSC</span></a>
+        <a class="kafel-odbiorcy" href="czy-szkola-jest-podmiotem-waznym/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#e8f0fc"/><path d="M7 12.5 14 8l7 4.5-7 4.2-7-4.2z" fill="none" stroke="#0c3d7a" stroke-width="1.6"/><path d="M10 14.2V18c1.2.8 2.6 1.2 4 1.2s2.8-.4 4-1.2v-3.8" fill="none" stroke="#0c3d7a" stroke-width="1.6"/></svg><span><strong>Szkoła</strong>Czy szkoła jest podmiotem ważnym i czy musi mieć SZBI</span></a>
+        <a class="kafel-odbiorcy" href="czy-gops-podlega-ksc/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#e7f6ef"/><path d="M14 8.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM9.2 19.2c.6-2.2 2.4-3.3 4.8-3.3s4.2 1.1 4.8 3.3" fill="none" stroke="#0c5c45" stroke-width="1.6" stroke-linecap="round"/></svg><span><strong>GOPS</strong>Czy GOPS podlega KSC</span></a>
+        <a class="kafel-odbiorcy" href="czy-biblioteka-podlega-ksc/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#e8f0fc"/><path d="M9 9.5h7.2A2.8 2.8 0 0 1 19 12.3V19H11.2A2.2 2.2 0 0 0 9 21.2V9.5z" fill="none" stroke="#0c3d7a" stroke-width="1.6"/></svg><span><strong>Biblioteka</strong>Czy biblioteka podlega KSC</span></a>
+        <a class="kafel-odbiorcy" href="czy-spolka-komunalna-podlega-ksc/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#fff6df"/><path d="M8.5 19.5V12h3.2v7.5M14.3 19.5V9h5.2v10.5M8 19.5h12" fill="none" stroke="#7a4e00" stroke-width="1.6" stroke-linecap="round"/></svg><span><strong>Spółka</strong>Czy spółka komunalna podlega KSC</span></a>
+        <a class="kafel-odbiorcy" href="czy-starostwo-jest-podmiotem-kluczowym/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#fde8ee"/><path d="M8 19.5h12M9.2 19.5V12h9.6v7.5M14 8.2l6.2 3.2H7.8L14 8.2z" fill="none" stroke="#9f1239" stroke-width="1.6" stroke-linejoin="round"/></svg><span><strong>Starostwo</strong>Czy starostwo jest podmiotem kluczowym</span></a>
+        <a class="kafel-odbiorcy" href="czy-przedszkole-podlega-ksc/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#e7f6ef"/><circle cx="14" cy="13" r="4.2" fill="none" stroke="#0c5c45" stroke-width="1.6"/><path d="M10.2 19.4c.8-1.6 2.1-2.4 3.8-2.4s3 .8 3.8 2.4" fill="none" stroke="#0c5c45" stroke-width="1.6" stroke-linecap="round"/></svg><span><strong>Przedszkole</strong>Czy przedszkole podlega KSC</span></a>
+        <a class="kafel-odbiorcy" href="szbi-w-instytucji-kultury/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#e8f0fc"/><path d="M8 18.5 14 8.8l6 9.7H8z" fill="none" stroke="#0c3d7a" stroke-width="1.6" stroke-linejoin="round"/></svg><span><strong>Instytucja kultury</strong>SZBI w instytucji kultury</span></a>
+        <a class="kafel-odbiorcy" href="termin-szbi-3-kwietnia-2027/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#fff6df"/><rect x="8" y="9" width="12" height="11" rx="1.5" fill="none" stroke="#7a4e00" stroke-width="1.6"/><path d="M8 12.5h12M11 8v2.5M17 8v2.5" fill="none" stroke="#7a4e00" stroke-width="1.6" stroke-linecap="round"/></svg><span><strong>Termin</strong>Termin SZBI 3 kwietnia 2027</span></a>
+      </div>
     </section>
 
     <section class="sekcja faq schowaj-przy-wyniku" id="pytania">
       <h2>Pytania, które zwykle padają</h2>
-      <h3>Czy GOPS podlega KSC?</h3>
-      <p class="proza">Tak, co do zasady jako podmiot ważny publiczny. Gminny ośrodek pomocy społecznej jest samorządową jednostką budżetową. Art. 5 ust. 2 pkt 8 obejmuje taką jednostkę, gdy nie jest podmiotem kluczowym i realizuje zadanie publiczne z użyciem systemów informacyjnych. Próg 50 etatów z załącznika nr 1 dotyczy urzędu gminy, nie GOPS. To samo dotyczy OPS i centrum usług wspólnych. <a href="czy-gops-podlega-ksc/">Rozwinięcie dla GOPS</a>.</p>
-      <h3>Czy szkoła musi mieć SZBI?</h3>
-      <p class="proza">Publiczna szkoła, publiczne przedszkole i zespół szkół są co do zasady podmiotem ważnym, więc tak: SZBI według załącznika nr 4, do 3 kwietnia 2027 r., jeżeli przesłanki były spełnione 3 kwietnia 2026 r. Zespół szkół jest w Wykazie jednym podmiotem. Szkoła niepubliczna nie mieści się w tym automacie. <a href="czy-szkola-jest-podmiotem-waznym/">SZBI w szkole</a>.</p>
-      <h3>Kluczowy czy ważny — co zmienia status?</h3>
-      <p class="proza">Kluczowy wdraża art. 8 ust. 1, ma co najmniej dwie osoby do kontaktu, zgłasza incydent w 24 godziny, 72 godziny i sprawozdaniu oraz robi audyt co najmniej raz na 3 lata. Ważny publiczny stosuje art. 8 ust. 3 i załącznik nr 4, ma co najmniej jedną osobę do kontaktu i zgłasza incydent w 72 godziny, bez wczesnego ostrzeżenia. Audytu co 3 lata nie ma.</p>
-      <h3>Od czego zacząć wdrażanie KSC?</h3>
-      <p class="proza">Od statusu, osób odpowiedzialnych i inwentaryzacji. Potem polityki, szkolenie kierownika, osoby kontaktowe i próba zgłoszenia incydentu. Termin wdrożenia rozdziału 3 to 3 kwietnia 2027 r. <a href="#od-czego-zaczac">Oś czasu</a>.</p>
-      <h3>Czy jedna gmina ma jeden status?</h3>
-      <p class="proza">Nie. Urząd, OPS, szkoła, przedszkole, biblioteka i spółka są osobnymi podmiotami. Każdy dostaje własne zawiadomienie o wpisie z urzędu. Zespół szkół co do zasady jest jednym podmiotem. W kalkulatorze jest tryb wielu jednostek.</p>
-      <h3>Czy pracownicy muszą przejść szkolenie z cyberbezpieczeństwa?</h3>
-      <p class="proza">Kierownik oraz osoba, której powierzono jego obowiązki w zakresie cyberbezpieczeństwa, przechodzą szkolenie raz w roku kalendarzowym. Udział trzeba udokumentować (art. 8e). Osoby przetwarzające informacje szkoli się z rodzajów cyberzagrożeń, cyberhigieny, reakcji na incydent i skutków naruszenia (załącznik nr 4 część I punkt 17). W generatorze, który jest w przygotowaniu, będzie coroczne szkolenie pracowników w programie: krótki moduł do przeczytania, test, zaświadczenie i ewidencja przeszkolonych.</p>
-      <h3>Do kiedy trzeba wdrożyć SZBI i od kiedy są kary?</h3>
-      <p class="proza">Nowelizacja weszła w życie 3 kwietnia 2026 r. Podmiot, który już wtedy spełniał przesłanki, ma czas do 3 kwietnia 2027 r. na obowiązki z rozdziału 3, w tym SZBI i zgłaszanie incydentów. Pierwszy audyt podmiotu kluczowego przypada do 3 kwietnia 2028 r. Kary z art. 73 ust. 1–4 oraz z art. 73a–73c można nałożyć po raz pierwszy od 3 kwietnia 2028 r. Art. 35 nie obejmuje kary do 100 mln zł z art. 73 ust. 5. <a href="termin-szbi-3-kwietnia-2027/">Kalendarz terminów</a>.</p>
-      <h3>Czy starostwo jest podmiotem kluczowym?</h3>
-      <p class="proza">Tak. Starostwo powiatowe jest podmiotem kluczowym bez progu etatów: art. 5 ust. 1 pkt 4 lit. d oraz załącznik nr 1, sektor podmiotów publicznych, punkt 3. <a href="czy-starostwo-jest-podmiotem-kluczowym/">Rozwinięcie dla starostwa</a>.</p>
-      <h3>Czy odpowiedzi z kalkulatora są gdzieś wysyłane?</h3>
-      <p class="proza">Nie. Liczenie odbywa się w przeglądarce. Strona nie ma formularza zapisu na listę, nie zapisuje odpowiedzi i nie używa narzędzi analitycznych ani ciasteczek. Wiadomość o starcie generatora wysyłasz sam, pocztą.</p>
-      <h3>Czy to jest porada prawna?</h3>
-      <p class="proza">Nie. To nie jest porada prawna. Wynik jest orientacyjny i zależy od odpowiedzi. Ostateczna kwalifikacja wynika z przepisów i z zawiadomienia o wpisie do Wykazu.</p>
+      <div class="faq-lista">
+      <details class="faq-item">
+        <summary><h3>Czy GOPS podlega KSC?</h3></summary>
+        <p class="proza">Tak, co do zasady jako podmiot ważny publiczny. Gminny ośrodek pomocy społecznej jest samorządową jednostką budżetową. Art. 5 ust. 2 pkt 8 obejmuje taką jednostkę, gdy nie jest podmiotem kluczowym i realizuje zadanie publiczne z użyciem systemów informacyjnych. Próg 50 etatów z załącznika nr 1 dotyczy urzędu gminy, nie GOPS. To samo dotyczy OPS i centrum usług wspólnych. <a href="czy-gops-podlega-ksc/">Rozwinięcie dla GOPS</a>.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Czy szkoła musi mieć SZBI?</h3></summary>
+        <p class="proza">Publiczna szkoła, publiczne przedszkole i zespół szkół są co do zasady podmiotem ważnym, więc tak: SZBI według załącznika nr 4, do 3 kwietnia 2027 r., jeżeli przesłanki były spełnione 3 kwietnia 2026 r. Zespół szkół jest w Wykazie jednym podmiotem. Szkoła niepubliczna nie mieści się w tym automacie. <a href="czy-szkola-jest-podmiotem-waznym/">SZBI w szkole</a>.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Kluczowy czy ważny — co zmienia status?</h3></summary>
+        <p class="proza">Kluczowy wdraża art. 8 ust. 1, ma co najmniej dwie osoby do kontaktu, zgłasza incydent w 24 godziny, 72 godziny i sprawozdaniu oraz robi audyt co najmniej raz na 3 lata. Ważny publiczny stosuje art. 8 ust. 3 i załącznik nr 4, ma co najmniej jedną osobę do kontaktu i zgłasza incydent w 72 godziny, bez wczesnego ostrzeżenia. Audytu co 3 lata nie ma.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Od czego zacząć wdrażanie KSC?</h3></summary>
+        <p class="proza">Od statusu, osób odpowiedzialnych i inwentaryzacji. Potem polityki, szkolenie kierownika, osoby kontaktowe i próba zgłoszenia incydentu. Termin wdrożenia rozdziału 3 to 3 kwietnia 2027 r. <a href="#od-czego-zaczac">Oś czasu</a>.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Czy jedna gmina ma jeden status?</h3></summary>
+        <p class="proza">Nie. Urząd, OPS, szkoła, przedszkole, biblioteka i spółka są osobnymi podmiotami. Każdy dostaje własne zawiadomienie o wpisie z urzędu. Zespół szkół co do zasady jest jednym podmiotem. W kalkulatorze jest tryb wielu jednostek.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Czy pracownicy muszą przejść szkolenie z cyberbezpieczeństwa?</h3></summary>
+        <p class="proza">Kierownik oraz osoba, której powierzono jego obowiązki w zakresie cyberbezpieczeństwa, przechodzą szkolenie raz w roku kalendarzowym. Udział trzeba udokumentować (art. 8e). Osoby przetwarzające informacje szkoli się z rodzajów cyberzagrożeń, cyberhigieny, reakcji na incydent i skutków naruszenia (załącznik nr 4 część I punkt 17). W generatorze, który jest w przygotowaniu, będzie coroczne szkolenie pracowników w programie: krótki moduł do przeczytania, test, zaświadczenie i ewidencja przeszkolonych.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Do kiedy trzeba wdrożyć SZBI i od kiedy są kary?</h3></summary>
+        <p class="proza">Nowelizacja weszła w życie 3 kwietnia 2026 r. Podmiot, który już wtedy spełniał przesłanki, ma czas do 3 kwietnia 2027 r. na obowiązki z rozdziału 3, w tym SZBI i zgłaszanie incydentów. Pierwszy audyt podmiotu kluczowego przypada do 3 kwietnia 2028 r. Kary z art. 73 ust. 1–4 oraz z art. 73a–73c można nałożyć po raz pierwszy od 3 kwietnia 2028 r. Art. 35 nie obejmuje kary do 100 mln zł z art. 73 ust. 5. <a href="termin-szbi-3-kwietnia-2027/">Kalendarz terminów</a>.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Czy starostwo jest podmiotem kluczowym?</h3></summary>
+        <p class="proza">Tak. Starostwo powiatowe jest podmiotem kluczowym bez progu etatów: art. 5 ust. 1 pkt 4 lit. d oraz załącznik nr 1, sektor podmiotów publicznych, punkt 3. <a href="czy-starostwo-jest-podmiotem-kluczowym/">Rozwinięcie dla starostwa</a>.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Czy odpowiedzi z kalkulatora są gdzieś wysyłane?</h3></summary>
+        <p class="proza">Nie. Liczenie odbywa się w przeglądarce. Strona nie ma formularza zapisu na listę, nie zapisuje odpowiedzi i nie używa narzędzi analitycznych ani ciasteczek. Wiadomość o starcie generatora wysyłasz sam, pocztą.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Czy to jest porada prawna?</h3></summary>
+        <p class="proza">Nie. To nie jest porada prawna. Wynik jest orientacyjny i zależy od odpowiedzi. Ostateczna kwalifikacja wynika z przepisów i z zawiadomienia o wpisie do Wykazu.</p>
+      </details>
+      </div>
     </section>
 
     <section class="sekcja schowaj-przy-wyniku" id="zrodla">
@@ -288,5 +358,13 @@
     <p class="drobiazg schowaj-przy-wyniku">Strona nie używa ciasteczek ani narzędzi analitycznych.</p>
   </footer>
   <script type="module" src="js/app.js"></script>
+<script>
+document.querySelectorAll(".pasek a").forEach((link) => {
+  link.addEventListener("click", () => {
+    const box = document.querySelector(".menu-przelacznik");
+    if (box) box.checked = false;
+  });
+});
+</script>
 </body>
 </html>

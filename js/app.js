@@ -130,9 +130,9 @@ function widokPytania() {
 
   const formularz = e(
     "form",
-    { class: "karta", id: "panel-kalkulatora", novalidate: true },
+    { class: "karta wejscie", id: "panel-kalkulatora", novalidate: true },
     okruszki(ids),
-    e("p", { class: "krok" }, `Pytanie ${stan.indeks + 1}`),
+    pasekPostepu(ids),
     e("h2", { id: "pytanie-tytul" }, meta.tytul),
     podpowiedz ? e("p", { class: "podpowiedz" }, podpowiedz) : null,
     pole(id, meta),
@@ -164,6 +164,33 @@ function widokPytania() {
     });
   }
   return formularz;
+}
+
+function pasekPostepu(ids) {
+  const razem = Math.max(ids.length, 1);
+  const numer = Math.min(stan.indeks + 1, razem);
+  const koniec = ids[ids.length - 1] === "wykaz" && numer === razem;
+  const wypelnienie = e("span", { class: "postep-wypelnienie" });
+  wypelnienie.style.width = `${koniec ? 100 : Math.round((numer / (razem + 1)) * 100)}%`;
+  const opis = koniec ? `Pytanie ${numer} z ${razem}` : `Pytanie ${numer}`;
+  return e(
+    "div",
+    { class: "postep-blok" },
+    e("p", { class: "krok" }, opis),
+    e(
+      "div",
+      {
+        class: "postep",
+        role: "progressbar",
+        "aria-label": "Postęp kalkulatora",
+        "aria-valuemin": "0",
+        "aria-valuemax": "100",
+        "aria-valuenow": String(koniec ? 100 : Math.round((numer / (razem + 1)) * 100)),
+        "aria-valuetext": opis,
+      },
+      wypelnienie,
+    ),
+  );
 }
 
 function okruszki(ids) {
@@ -346,12 +373,16 @@ function widokWyniku(wynik) {
   const raport = raportDlaKierownika(wynik, gotowosc, odliczanie());
   const arkusz = e(
     "article",
-    { class: `arkusz status-${wynik.klasa}`, id: "wynik" },
+    { class: `arkusz wejscie status-${wynik.klasa}`, id: "wynik" },
     e("div", { class: "poza-raportem", id: "panel-kalkulatora" },
-      e("p", { class: "kicker" }, "Wynik kalkulatora statusu KSC"),
-      e("p", { class: `odznaka odznaka-${wynik.klasa}` }, wynik.etykieta),
-      e("h2", null, wynik.etykieta),
-      e("p", { class: "zdanie" }, wynik.zdanie),
+      e(
+        "header",
+        { class: "wynik-naglowek" },
+        e("p", { class: "kicker" }, "Wynik kalkulatora statusu KSC"),
+        e("p", { class: `odznaka odznaka-${wynik.klasa}` }, wynik.etykieta),
+        e("h2", null, wynik.etykieta),
+        e("p", { class: "zdanie" }, wynik.zdanie),
+      ),
       e("h3", null, "Co to znaczy"),
       e("p", null, znaczenie.akapit),
       e("p", null, e("strong", null, "Przepisy: "), znaczenie.artykuly),
