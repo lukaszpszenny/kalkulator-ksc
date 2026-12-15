@@ -1,5 +1,6 @@
 import {
   PYTANIA,
+  STAN_PRAWNY,
   kolejnosc,
   pierwszeBrakujace,
   podpowiedzEtatow,
@@ -383,6 +384,7 @@ function widokWyniku(wynik) {
         e("h2", null, wynik.etykieta),
         e("p", { class: "zdanie" }, wynik.zdanie),
       ),
+      blokOferty(mailtoOferta(wynik)),
       e("h3", null, "Co to znaczy"),
       e("p", null, znaczenie.akapit),
       e("p", null, e("strong", null, "Przepisy: "), znaczenie.artykuly),
@@ -690,7 +692,7 @@ function widokRaportu(raport, wynik) {
     e("p", null, raport.cena),
     e("h3", null, "Ryzyko prawne"),
     e("p", null, raport.ryzyko),
-    e("p", { class: "zastrzezenie" }, "To nie jest porada prawna. Stan prawny: 1 grudnia 2026 r. Generator dokumentów nie zastępuje audytu podmiotu kluczowego."),
+    e("p", { class: "zastrzezenie" }, `To nie jest porada prawna. Stan prawny: ${STAN_PRAWNY} Generator dokumentów nie zastępuje audytu podmiotu kluczowego.`),
   );
 }
 
@@ -807,20 +809,74 @@ function widokGminy() {
           e(
             "p",
             { class: "zastrzezenie" },
-            "To nie jest porada prawna. Stan prawny: 1 grudnia 2026 r. Każda jednostka uzupełnia dane w Wykazie po własnym wezwaniu (art. 7b ust. 2).",
+            `To nie jest porada prawna. Stan prawny: ${STAN_PRAWNY} Każda jednostka uzupełnia dane w Wykazie po własnym wezwaniu (art. 7b ust. 2).`,
           ),
-          e(
-            "div",
-            { class: "akcje no-print" },
-            e("button", { type: "button", class: "glowny", id: "drukuj-gmine" }, "Drukuj zestawienie"),
-            e("a", { class: "przycisk", href: "#generator" }, "Generator dla gminy — wkrótce"),
-          ),
+            blokOferty(mailtoGminy(podsumowanie, cena)),
+            e(
+              "div",
+              { class: "akcje no-print" },
+              e("button", { type: "button", class: "drugi", id: "drukuj-gmine" }, "Drukuj zestawienie"),
+              e("a", { class: "przycisk", href: "#generator" }, "Generator dla gminy — wkrótce"),
+            ),
         )
       : e(
           "p",
           { class: "podpowiedz" },
           "Dodaj urząd, OPS, szkoły, przedszkole, bibliotekę i spółkę. Podsumowanie policzy, ile SZBI, ile osób kontaktowych i ile szkoleń kierowników.",
         ),
+  );
+}
+
+function mailtoOferta(wynik) {
+  const temat = `Zapytanie o ofertę SZBI — ${wynik.etykieta}`;
+  const tresc = [
+    "Dzień dobry,",
+    "",
+    "Proszę o ofertę licencji na dokumenty SZBI dla mojej jednostki.",
+    "",
+    `Wynik kalkulatora: ${wynik.etykieta}.`,
+    wynik.zdanie,
+    `Podstawa: ${wynik.podstawa}`,
+    "",
+    "Kalkulator: https://lukaszpszenny.github.io/kalkulator-ksc/",
+  ].join("\n");
+  return `mailto:lukasz.pszenny@gmail.com?subject=${encodeURIComponent(temat)}&body=${encodeURIComponent(tresc)}`;
+}
+
+function mailtoGminy(podsumowanie, cena) {
+  const temat = "Zapytanie o ofertę SZBI — kilka jednostek";
+  const linie = podsumowanie.wiersze.slice(0, 12).map((wiersz) => `- ${wiersz.nazwa}: ${wiersz.etykieta}`);
+  const tresc = [
+    "Dzień dobry,",
+    "",
+    "Proszę o ofertę licencji na dokumenty SZBI dla jednostek z zestawienia kalkulatora.",
+    "",
+    ...linie,
+    cena ? `Planowana cena dla tego zestawu (${cena.zakres}): ${cena.cena}.` : "",
+    "",
+    "Kalkulator: https://lukaszpszenny.github.io/kalkulator-ksc/",
+  ]
+    .filter((linia) => linia !== "")
+    .join("\n");
+  return `mailto:lukasz.pszenny@gmail.com?subject=${encodeURIComponent(temat)}&body=${encodeURIComponent(tresc)}`;
+}
+
+function blokOferty(href) {
+  return e(
+    "section",
+    { class: "cta-wynik no-print" },
+    e("h3", null, "Oferta dla tej jednostki"),
+    e(
+      "p",
+      null,
+      "Wiadomość otworzy się w programie pocztowym i będzie zawierała wynik kalkulatora. Nic nie jest wysyłane samo.",
+    ),
+    e(
+      "div",
+      { class: "akcje" },
+      e("a", { class: "glowny", href }, "Zapytaj o ofertę dla mojej jednostki"),
+      e("a", { class: "drugi", href: "probka-polityki/" }, "Zobacz przykładowy dokument"),
+    ),
   );
 }
 

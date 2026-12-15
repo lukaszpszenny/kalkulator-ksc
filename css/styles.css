@@ -693,6 +693,60 @@ legend { font-weight: 680; margin-bottom: 0.35rem; color: var(--navy); }
 
 .zacheta { background: var(--ok-bg); margin: 1rem 0; padding: 1rem 1.05rem; }
 
+.cta-wynik {
+  margin: 1rem 0 1.2rem;
+  padding: 1.05rem 1.1rem 1.15rem;
+  border-radius: 1rem;
+  background: #e8f0fb;
+  border: 1px solid #b9cbe6;
+}
+
+.cta-wynik h3 { margin: 0 0 0.35rem; }
+
+.cta-wynik .akcje a { flex: 1 1 16rem; }
+
+.probka-belka {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.8rem;
+  background: #fde8ee;
+  border: 1px solid #f3b4c4;
+  color: var(--key);
+  font-weight: 680;
+}
+
+.probka-dokument {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  padding: clamp(1.1rem, 3vw, 2rem);
+}
+
+.probka-znak {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%) rotate(-18deg);
+  font-size: clamp(4rem, 14vw, 7.5rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: rgba(159, 18, 57, 0.16);
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.probka-dokument > :not(.probka-znak) { position: relative; z-index: 2; }
+
+.probka-dokument h2 { font-size: 1.15rem; }
+
 .wkrotce {
   margin: 0 0 1rem;
   padding: clamp(1.2rem, 3vw, 1.8rem);
@@ -847,4 +901,10 @@ a.przycisk:focus-visible,
   .hero-panel .licznik, .hero-panel .fakty strong, .hero-panel .fakty span { color: #000; }
   table { font-size: 10pt; }
   @page { margin: 14mm; }
+  body.wydruk-probki .pasek,
+  body.wydruk-probki .pomin { display: none !important; }
+  body.wydruk-probki .probka-znak {
+    position: fixed;
+    color: rgba(159, 18, 57, 0.22);
+  }
 }

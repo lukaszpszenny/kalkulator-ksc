@@ -4,7 +4,7 @@
  * i opis planowanego generatora. Status liczy nadal `ocen` z logic.js.
  */
 
-import { ocen, parsujEtaty } from "./logic.js";
+import { TEKST_KAR, ocen, parsujEtaty } from "./logic.js";
 
 export const TERMIN_SZBI = "2027-04-03";
 
@@ -29,46 +29,18 @@ export const PIERWSZE_KROKI = [
 export const CENY = [
   {
     id: "jednostka",
-    zakres: "Jedna jednostka, na przykład szkoła, przedszkole, biblioteka albo GOPS",
+    zakres: "1 jednostka",
     cena: "1 490–1 990 zł netto",
   },
   {
-    id: "gmina",
-    zakres: "Gmina do 5 jednostek",
+    id: "do5",
+    zakres: "do 5 jednostek",
     cena: "3 900–5 900 zł netto",
   },
   {
-    id: "starostwo",
-    zakres: "Starostwo do 15 jednostek",
+    id: "do15",
+    zakres: "do 15 jednostek",
     cena: "7 900–9 900 zł netto",
-  },
-];
-
-export const POROWNANIE_KOSZTOW = [
-  {
-    kto: "Mirzec",
-    opis: "10 ofert na dokumentację SZBI, audyt i szkolenia. Wybrana oferta: 21 156 zł brutto.",
-    kwota: "21 156–57 810 zł brutto",
-  },
-  {
-    kto: "Mrągowo",
-    opis: "Wartość zamówienia obejmującego SZBI, audyty i szkolenia.",
-    kwota: "17 800 zł",
-  },
-  {
-    kto: "Żelechów",
-    opis: "Część 4 zamówienia: dokumentacja i wdrożenie SZBI.",
-    kwota: "30 430,20 zł",
-  },
-  {
-    kto: "Koźmin, spółka",
-    opis: "Wartość zamówienia publicznego. Zakres bywa szerszy niż same dokumenty.",
-    kwota: "108 240 zł",
-  },
-  {
-    kto: "ZWiK Tczew",
-    opis: "Wartość zamówienia publicznego, kwota netto.",
-    kwota: "72 500 zł netto",
   },
 ];
 
@@ -203,7 +175,11 @@ export const RODZAJE_WIELU = [
   { value: "przedszkole", label: "Przedszkole", unit: "szkola_zespol" },
   { value: "biblioteka", label: "Biblioteka", unit: "instytucja_kultury" },
   { value: "kultura", label: "Instytucja kultury", unit: "instytucja_kultury" },
-  { value: "spolka_komunalna", label: "Spółka komunalna", unit: "spolka_komunalna" },
+  {
+    value: "spolka_komunalna",
+    label: "Spółka komunalna wykonująca zadania użyteczności publicznej",
+    unit: "spolka_komunalna",
+  },
 ];
 
 export function isoZDaty(data) {
@@ -307,7 +283,7 @@ export function osCzasu(status) {
       id: "audyt",
       kiedy: "3 kwietnia 2028",
       tytul: "Audyt tylko przy podmiocie kluczowym",
-      opis: "Starostwo, urząd marszałkowski oraz urząd gminy od 50 etatów albo z komórką wody mają pierwszy audyt do 3 kwietnia 2028 r. Podmiot ważny publiczny nie ma audytu co 3 lata. Kary z art. 73 ust. 1–4 oraz z art. 73a–73c można nałożyć od 3 kwietnia 2028 r. Art. 35 nie wymienia kary do 100 mln zł z art. 73 ust. 5.",
+      opis: `Starostwo, urząd marszałkowski oraz urząd gminy od 50 etatów albo z komórką wody mają pierwszy audyt do 3 kwietnia 2028 r. Podmiot ważny publiczny nie ma audytu co 3 lata. ${TEKST_KAR}`,
     });
   }
   return kroki;
@@ -318,7 +294,7 @@ export function coToZnaczy(wynik) {
   if (status === "KLUCZOWY") {
     return {
       akapit:
-        "To pełniejszy reżim niż załącznik nr 4. Jednostka wdraża SZBI oparty na ryzyku, wyznacza co najmniej dwie osoby do kontaktu, zgłasza incydent w schemacie 24 godziny, 72 godziny i sprawozdanie oraz podlega audytowi co najmniej raz na 3 lata. Najbliższy twardy termin wdrożenia rozdziału 3 to 3 kwietnia 2027 r., jeżeli przesłanki były spełnione 3 kwietnia 2026 r. Kary z art. 73 ust. 1–4 i art. 73a–73c wchodzą później, od 3 kwietnia 2028 r.",
+        `To pełniejszy reżim niż załącznik nr 4. Jednostka wdraża SZBI oparty na ryzyku, wyznacza co najmniej dwie osoby do kontaktu, zgłasza incydent w schemacie 24 godziny, 72 godziny i sprawozdanie oraz podlega audytowi co najmniej raz na 3 lata. Najbliższy twardy termin wdrożenia rozdziału 3 to 3 kwietnia 2027 r., jeżeli przesłanki były spełnione 3 kwietnia 2026 r. ${TEKST_KAR}`,
       artykuly: /3\.24|lit\. g/.test(wynik.podstawa)
         ? "art. 5 ust. 1 pkt 4 lit. g; załącznik nr 1, sektor zaopatrzenia w wodę; SZBI: art. 8 ust. 1 i ust. 4. FAQ MC 3.24 nie jest aktem wiążącym. Załącznik nr 4 nie zastępuje art. 8 ust. 1."
         : "art. 5 ust. 1 pkt 4 lit. d; załącznik nr 1; SZBI: art. 8 ust. 1 i ust. 4. Załącznik nr 4 jest reżimem podmiotu ważnego publicznego i nie zastępuje art. 8 ust. 1.",
@@ -482,6 +458,13 @@ export function podsumujGmine(pozycje) {
 export function cenaDlaLiczby(ileSzbi) {
   if (!Number.isFinite(ileSzbi) || ileSzbi < 1) return null;
   if (ileSzbi === 1) return CENY[0];
+  if (ileSzbi === 2) {
+    return {
+      id: "dwie",
+      zakres: "2 jednostki, dwie licencje jednostkowe",
+      cena: "2 × 1 490–1 990 zł netto",
+    };
+  }
   if (ileSzbi <= 5) return CENY[1];
   if (ileSzbi <= 15) return CENY[2];
   return {
@@ -552,7 +535,7 @@ export function raportDlaKierownika(wynik, gotowosc, odliczanie) {
       ? "Planowana cena licencji jednorazowej za jedną jednostkę: 1 490–1 990 zł netto. To cena dokumentów i planu, nie usługi z audytem i szkoleniami."
       : "Ceny generatora mają sens dopiero po ustaleniu statusu.",
     ryzyko: objety
-      ? "Kary z art. 73 ust. 1–4 oraz z art. 73a–73c można nałożyć od 3 kwietnia 2028 r. Art. 35 nie wymienia kary do 100 mln zł z art. 73 ust. 5. Kierownik podmiotu publicznego: do 100% wynagrodzenia liczonego jak ekwiwalent za urlop, a do 300%, gdy podmiot podlega ustawie także z innego sektora (art. 73a ust. 4 i 5)."
+      ? `${TEKST_KAR} Kierownik podmiotu publicznego: do 100% wynagrodzenia liczonego jak ekwiwalent za urlop, a do 300%, gdy podmiot podlega ustawie także z innego sektora (art. 73a ust. 4 i 5).`
       : "Bez ustalonego statusu nie liczę ryzyka kary. Przepisy o karach dotyczą podmiotu kluczowego albo ważnego.",
   };
 }

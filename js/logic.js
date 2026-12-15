@@ -9,13 +9,22 @@
  * Rozstrzygnięcia niejednoznaczne są opisane w README.
  */
 
-export const STAN_PRAWNY = "1 grudnia 2026 r.";
+export const STAN_PRAWNY = "15 grudnia 2026 r.";
 
 export const STAN_PRAWNY_OPIS =
   "Ustawa z 5 lipca 2018 r. o krajowym systemie cyberbezpieczeństwa w brzmieniu nadanym ustawą z 23 stycznia 2026 r. o zmianie ustawy o krajowym systemie cyberbezpieczeństwa oraz niektórych innych ustaw (Dz.U. 2026 poz. 252). Ustawę ogłoszono 2 marca 2026 r., weszła w życie 3 kwietnia 2026 r. (art. 49 ustawy nowelizującej). Uwzględniono pytania i odpowiedzi Ministerstwa Cyfryzacji na cyber.gov.pl (aktualizacje do października 2026 r., w tym pytanie 3.24) oraz komunikat z 1 grudnia 2026 r. o Wykazie dla gmin i szkół.";
 
 export const ZASTRZEZENIE =
-  "To nie jest porada prawna. Kalkulator podaje orientacyjny wynik na podstawie odpowiedzi i stanu prawnego na dzień 1 grudnia 2026 r. Nie zastępuje oceny prawnika ani zawiadomienia o wpisie do Wykazu podmiotów kluczowych i podmiotów ważnych. Przed decyzją o dokumentach SZBI potwierdź status w przepisach i w Wykazie.";
+  "To nie jest porada prawna. Kalkulator podaje orientacyjny wynik na podstawie odpowiedzi i stanu prawnego na dzień 15 grudnia 2026 r. Nie zastępuje oceny prawnika ani zawiadomienia o wpisie do Wykazu podmiotów kluczowych i podmiotów ważnych. Przed decyzją o dokumentach SZBI potwierdź status w przepisach i w Wykazie.";
+
+export const TEKST_KAR =
+  "Kary za brak wdrożenia obowiązków (art. 73 ust. 1–4 i art. 73a–73c) można nałożyć po raz pierwszy po upływie 2 lat od wejścia nowelizacji w życie (art. 35 ustawy nowelizującej), czyli po 3 kwietnia 2028 r. Kara do 100 mln zł z art. 73 ust. 5 dotyczy tylko naruszeń powodujących bezpośrednie, poważne zagrożenie dla bezpieczeństwa państwa, życia lub zdrowia albo poważnej szkody. Nie dotyczy zwykłych braków w dokumentacji.";
+
+export const TERMIN_KAR =
+  "Po upływie 2 lat od wejścia nowelizacji w życie, czyli po 3 kwietnia 2028 r.";
+
+export const ZRODLO_WYKAZU =
+  "https://www.gov.pl/web/baza-wiedzy/wykaz-ksc-mniej-formalnosci-dla-gmin-i-szkol";
 
 export const DATY = {
   ogloszenie: "2026-03-02",
@@ -45,18 +54,18 @@ export const PYTANIA = {
   rodzaj: {
     tytul: "Jaki to rodzaj jednostki?",
     podpowiedz:
-      "Oceń konkretną jednostkę, a nie całą gminę naraz. Urząd, GOPS i szkoła są osobnymi podmiotami.",
+      "Oceń konkretną jednostkę, a nie całą gminę naraz. Urząd, GOPS i szkoła są osobnymi podmiotami. Urząd marszałkowski to urząd samorządu województwa i jest podmiotem kluczowym. Inna jednostka województwa to osobny podmiot. Spółka komunalna w tym pytaniu to spółka wykonująca zadania użyteczności publicznej, na przykład wodociągi, odpady albo komunikacja. Spółka z inną działalnością z załącznika nr 1 może mieć inny status i wymaga osobnej analizy.",
     typ: "radio",
     opcje: [
       { value: "urzad_gminy", label: "Urząd gminy" },
       { value: "starostwo", label: "Starostwo powiatowe" },
-      { value: "urzad_marszalkowski", label: "Urząd marszałkowski" },
+      { value: "urzad_marszalkowski", label: "Urząd marszałkowski / samorząd województwa" },
       { value: "ops", label: "GOPS, OPS lub centrum usług wspólnych" },
       { value: "szkola_zespol", label: "Szkoła, przedszkole lub zespół szkół" },
       { value: "instytucja_kultury", label: "Biblioteka lub dom kultury" },
       { value: "zaklad_budzetowy", label: "Zakład budżetowy" },
       { value: "jednostka_budzetowa", label: "Inna jednostka budżetowa" },
-      { value: "spolka_komunalna", label: "Spółka komunalna" },
+      { value: "spolka_komunalna", label: "Spółka komunalna wykonująca zadania użyteczności publicznej" },
       { value: "inna", label: "Inna" },
     ],
   },
@@ -653,8 +662,8 @@ function obowiazkiKluczowy() {
     obowiazek(
       "kary",
       "Kary pieniężne",
-      "Kary z art. 73 ust. 1–4 oraz z art. 73a–73c i 76b można nałożyć po raz pierwszy po upływie 2 lat od wejścia nowelizacji w życie. Art. 35 nie wymienia kary do 100 mln zł z art. 73 ust. 5, więc tego odroczenia nie da się z przepisu przenieść na ust. 5. Dla podmiotu kluczowego kara z ust. 3 nie może przekroczyć 10 mln euro albo 2% przychodu z działalności gospodarczej w poprzednim roku obrotowym — stosuje się kwotę wyższą — i nie może być niższa niż 20 000 zł. Kierownik podmiotu publicznego: do 100% wynagrodzenia liczonego jak ekwiwalent za urlop, a do 300%, gdy podmiot podlega ustawie także z innego sektora załącznika nr 1 lub 2.",
-      "Art. 73 ust. 1–4 oraz art. 73a–73c: od 3 kwietnia 2028 r. Art. 73 ust. 5: art. 35 tego terminu nie wskazuje.",
+      `${TEKST_KAR} Dla podmiotu kluczowego kara z ust. 3 nie może przekroczyć 10 mln euro albo 2% przychodu z działalności gospodarczej w poprzednim roku obrotowym — stosuje się kwotę wyższą — i nie może być niższa niż 20 000 zł. Kierownik podmiotu publicznego: do 100% wynagrodzenia liczonego jak ekwiwalent za urlop, a do 300%, gdy podmiot podlega ustawie także z innego sektora załącznika nr 1 lub 2.`,
+      TERMIN_KAR,
       "art. 73 ust. 3 i 5, art. 73a ust. 4 i 5 ustawy o KSC; art. 35 ustawy nowelizującej",
     ),
     obowiazekObsluga(true),
@@ -694,8 +703,8 @@ function obowiazkiWazny() {
     obowiazek(
       "kary",
       "Kary pieniężne",
-      "Kary z art. 73 ust. 1–4 oraz z art. 73a–73c i 76b można nałożyć po raz pierwszy po upływie 2 lat od wejścia nowelizacji w życie. Art. 35 nie wymienia kary do 100 mln zł z art. 73 ust. 5. Dla podmiotu ważnego kara z ust. 4 nie może przekroczyć 7 mln euro albo 1,4% przychodu z działalności gospodarczej w poprzednim roku obrotowym i nie może być niższa niż 15 000 zł. Przepis nie każe brać kwoty wyższej. Podmiot ważny będący podmiotem publicznym podlega karze, gdy nie wykonuje SZBI z art. 8 ust. 3. Kierownik podmiotu publicznego: do 100% wynagrodzenia, a do 300%, gdy podmiot podlega ustawie także z innego sektora.",
-      "Art. 73 ust. 1–4 oraz art. 73a–73c: od 3 kwietnia 2028 r. Art. 73 ust. 5: art. 35 tego terminu nie wskazuje.",
+      `${TEKST_KAR} Dla podmiotu ważnego kara z ust. 4 nie może przekroczyć 7 mln euro albo 1,4% przychodu z działalności gospodarczej w poprzednim roku obrotowym i nie może być niższa niż 15 000 zł. Przepis nie każe brać kwoty wyższej. Podmiot ważny będący podmiotem publicznym podlega karze, gdy nie wykonuje SZBI z art. 8 ust. 3. Kierownik podmiotu publicznego: do 100% wynagrodzenia, a do 300%, gdy podmiot podlega ustawie także z innego sektora.`,
+      TERMIN_KAR,
       "art. 73 ust. 1c, 4 i 5, art. 73a ust. 5 ustawy o KSC; art. 35 ustawy nowelizującej",
     ),
     obowiazekObsluga(false),
@@ -775,7 +784,9 @@ function obowiazekWykaz() {
   return obowiazek(
     "wykaz",
     "Wpis do Wykazu i system S46",
-      "Podmioty publiczne wpisuje do Wykazu z urzędu minister cyfryzacji. Doręcza zawiadomienie o wpisie i wzywa do uzupełnienia brakujących danych. Zmianę danych zgłasza się wnioskiem o zmianę wpisu. Wniosek podmiotu, który wpisuje się sam, składa się w ciągu 6 miesięcy od spełnienia przesłanek. Dzień 3 października 2026 r. podają FAQ Ministerstwa Cyfryzacji (pytanie 3.1) i komunikat gov.pl z 7 lipca 2026 r. jako termin harmonogramu z art. 34 ust. 3. Po wpisie podmiot korzysta z systemu teleinformatycznego, o którym mowa w art. 46 (S46). To obowiązek rozdziału 3, więc dla podmiotu objętego 3 kwietnia 2026 r. termin wdrożenia wypada 3 kwietnia 2027 r.",
+      "Podmioty publiczne wpisuje do Wykazu z urzędu minister cyfryzacji. Jednostka nie składa własnego wniosku o wpis. Po doręczeniu zawiadomienia o wpisie i wezwania uzupełnia brakujące dane w ciągu 6 miesięcy (art. 7b ust. 2). Termin 3 października 2026 r. już minął: dotyczył harmonogramu z art. 34 ust. 3 dla podmiotów, które wpisują się same (FAQ Ministerstwa Cyfryzacji, pytanie 3.1). Źródło: komunikat Ministerstwa Cyfryzacji na gov.pl, " +
+      ZRODLO_WYKAZU +
+      ". Jeżeli zawiadomienia nie było, sprawdź Wykaz oraz skrzynkę ePUAP albo e-Doręczeń. Po wpisie podmiot korzysta z systemu teleinformatycznego, o którym mowa w art. 46 (S46). To obowiązek rozdziału 3, więc dla podmiotu objętego 3 kwietnia 2026 r. termin wdrożenia wypada 3 kwietnia 2027 r.",
     "Uzupełnienie danych: 6 miesięcy od doręczenia wezwania. Zmiana danych: 14 dni. S46: od wpisu, a dla podmiotów objętych 3 kwietnia 2026 r. — do 3 kwietnia 2027 r.",
     "art. 7a ust. 2 pkt 3, art. 7b ust. 2, art. 7c ust. 1 i 3, art. 9 ust. 1 pkt 4 ustawy o KSC; art. 34 ust. 3 ustawy nowelizującej",
   );
@@ -828,7 +839,8 @@ function komunikatyDodatkowe(odp, powod) {
     komunikaty.push(tekst);
   } else if (wykaz === "nie" && powod !== "niesamorzadowa") {
     komunikaty.push(
-      "Podmioty publiczne wpisuje do Wykazu z urzędu minister cyfryzacji. Brak zawiadomienia w aktach nie rozstrzyga, czy wpis już jest.",
+      "3 października 2026 r. już minął. Podmioty publiczne wpisuje do Wykazu z urzędu minister cyfryzacji, a jednostka nie składa własnego wniosku o wpis. Po doręczeniu zawiadomienia i wezwania uzupełnia dane w ciągu 6 miesięcy (art. 7b ust. 2). Jeżeli zawiadomienia nie było, sprawdź Wykaz oraz skrzynkę ePUAP albo e-Doręczeń. Źródło: " +
+        ZRODLO_WYKAZU,
     );
   } else if (wykaz === "nie_wiem" && powod !== "niesamorzadowa") {
     komunikaty.push(
@@ -856,7 +868,7 @@ function zdanie(odp, status, powod) {
     return "Starostwo powiatowe jest podmiotem kluczowym, niezależnie od liczby etatów.";
   }
   if (rodzaj === "urzad_marszalkowski") {
-    return "Urząd marszałkowski jest podmiotem kluczowym.";
+    return "Urząd marszałkowski, czyli urząd samorządu województwa, jest podmiotem kluczowym.";
   }
   if (rodzaj === "urzad_gminy") {
     const n = wartoscPytania("etaty", odp);
