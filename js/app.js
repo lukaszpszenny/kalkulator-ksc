@@ -419,9 +419,15 @@ function widokWyniku(wynik) {
         e(
           "p",
           null,
-          "Braki z checklisty są listą dokumentów do uzupełnienia. Generator złoży je z danych jednostki: polityki, rejestry, procedurę incydentów i ewidencję szkolenia. Planowana cena licencji jednorazowej: 1 490–1 990 zł netto za jednostkę.",
+          "Braki z checklisty są listą dokumentów do uzupełnienia. Generator złoży je z danych jednostki: polityki, rejestry, procedurę incydentów i ewidencję szkolenia. Planowana cena licencji jednorazowej: 1 490–1 990 zł netto / 1 832,70–2 447,70 zł brutto za jednostkę. VAT 23%.",
         ),
-        e("p", null, e("a", { href: "#generator" }, "Zobacz, co będzie w generatorze")),
+        e(
+          "p",
+          null,
+          e("a", { class: "glowny", href: "./demo/" }, "Wypróbuj demo generatora SZBI"),
+          " ",
+          e("a", { href: "#generator" }, "Zobacz, co będzie w generatorze"),
+        ),
       ),
       e("h3", null, "Odpowiedzi"),
       e(
@@ -874,6 +880,7 @@ function blokOferty(href) {
     e(
       "div",
       { class: "akcje" },
+      e("a", { class: "glowny", href: "./demo/" }, "Wypróbuj demo generatora SZBI"),
       e("a", { class: "glowny", href }, "Zapytaj o ofertę dla mojej jednostki"),
       e("a", { class: "drugi", href: "probka-polityki/" }, "Zobacz przykładowy dokument"),
     ),

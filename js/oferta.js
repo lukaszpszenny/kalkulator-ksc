@@ -30,17 +30,17 @@ export const CENY = [
   {
     id: "jednostka",
     zakres: "1 jednostka",
-    cena: "1 490–1 990 zł netto",
+    cena: "1 490–1 990 zł netto / 1 832,70–2 447,70 zł brutto",
   },
   {
     id: "do5",
     zakres: "do 5 jednostek",
-    cena: "3 900–5 900 zł netto",
+    cena: "3 900–5 900 zł netto / 4 797–7 257 zł brutto",
   },
   {
     id: "do15",
     zakres: "do 15 jednostek",
-    cena: "7 900–9 900 zł netto",
+    cena: "7 900–9 900 zł netto / 9 717–12 177 zł brutto",
   },
 ];
 
@@ -462,7 +462,7 @@ export function cenaDlaLiczby(ileSzbi) {
     return {
       id: "dwie",
       zakres: "2 jednostki, dwie licencje jednostkowe",
-      cena: "2 × 1 490–1 990 zł netto",
+      cena: "2 × 1 490–1 990 zł netto / 3 665,40–4 895,40 zł brutto",
     };
   }
   if (ileSzbi <= 5) return CENY[1];
@@ -532,7 +532,7 @@ export function raportDlaKierownika(wynik, gotowosc, odliczanie) {
     luki: objety && gotowosc ? gotowosc.braki.map((brak) => brak.pytanie) : [],
     harmonogram: osCzasu(wynik.status).slice(0, 4),
     cena: objety
-      ? "Planowana cena licencji jednorazowej za jedną jednostkę: 1 490–1 990 zł netto. To cena dokumentów i planu, nie usługi z audytem i szkoleniami."
+      ? "Planowana cena licencji jednorazowej za jedną jednostkę: 1 490–1 990 zł netto / 1 832,70–2 447,70 zł brutto. Do kwoty netto doliczany jest VAT 23%. To cena dokumentów i planu, nie usługi z audytem i szkoleniami."
       : "Ceny generatora mają sens dopiero po ustaleniu statusu.",
     ryzyko: objety
       ? `${TEKST_KAR} Kierownik podmiotu publicznego: do 100% wynagrodzenia liczonego jak ekwiwalent za urlop, a do 300%, gdy podmiot podlega ustawie także z innego sektora (art. 73a ust. 4 i 5).`
