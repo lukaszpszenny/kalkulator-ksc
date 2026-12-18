@@ -38,6 +38,7 @@ const stan = {
   jednostki: [],
   bladGminy: "",
   szkicGminy: null,
+  zdarzenieWyniku: false,
 };
 
 function e(tag, attrs, ...kids) {
@@ -68,6 +69,13 @@ function render() {
     (stan.tryb === "jedna" && stan.faza === "wynik") ||
     (stan.tryb === "gmina" && stan.jednostki.length > 0);
   document.body.classList.toggle("wynik-aktywny", pokazujeWynik);
+  if (!pokazujeWynik) stan.zdarzenieWyniku = false;
+  else if (!stan.zdarzenieWyniku) {
+    stan.zdarzenieWyniku = true;
+    if (typeof window.liczZdarzenie === "function") {
+      window.liczZdarzenie("klik-sprawdz-status", "Wynik kalkulatora");
+    }
+  }
   root.replaceChildren(widokTrybu());
   if (stan.tryb === "gmina") podepnijGmine(root);
   if (!stan.ruszono) return;
